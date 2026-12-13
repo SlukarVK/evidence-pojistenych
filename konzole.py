@@ -1,10 +1,12 @@
 from pojisteny import Pojisteny
 
 class Konzole:
+    """Zajišťuje komunikaci s uživatelem prostřednictvím konzole."""
     def __init__(self, evidence):
         self.evidence = evidence
 
     def nacti_text(self, zprava):
+        """Načte neprázdný text od uživatele."""
         while True:
             text = input(zprava).strip()
 
@@ -14,6 +16,7 @@ class Konzole:
             print("Pole nesmí být prázdné")
 
     def nacti_vek(self):
+        """Načte a ověří věk pojištěného."""
         while True:
             try:
                 vek = int(input("Zadejte věk: "))
@@ -27,6 +30,7 @@ class Konzole:
             print("Zadejte platný věk.")
 
     def pridej_pojisteneho(self):
+        """Načte údaje a přidá nového pojištěného."""
         print("\nNový pojištěný")
 
         jmeno = self.nacti_text("Jméno: ")
@@ -41,12 +45,14 @@ class Konzole:
         print("Pojistený byl uložen.\n")
 
     def vypis_vsechny(self):
+        """Vypíše všechny pojištěné osoby."""
         print("\nSeznam pojištěných:\n")
 
         for osoba in self.evidence.vypis_vsechny():
             print(osoba)
 
     def vyhledej(self):
+        """Vyhledá pojištěného podle jména a příjmení."""
         print("\nVyhledání")
 
         jmeno = self.nacti_text("Jméno: ")

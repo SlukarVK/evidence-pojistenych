@@ -2,6 +2,7 @@ from evidence import Evidence
 from konzole import Konzole
 
 def hlavni_menu():
+    """Spouští hlavní menu aplikace a řídí její běh."""
 
     evidence = Evidence()
     konzole = Konzole(evidence)
@@ -16,7 +17,7 @@ def hlavni_menu():
         print("3 - Vyhledat")
         print("4 - Konec")
 
-        volba = input("Vyberte možnost: ")
+        volba = input("Vyberte možnost: ").strip()
 
         if volba == "1":
             konzole.pridej_pojisteneho()
